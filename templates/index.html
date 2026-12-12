@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en" class="public-page">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page_title | default('RZMT — Deeptech. Built around reality.') }}</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MXFC2WXR');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google Analytics 4 (Property: 562885948 / Measurement ID: G-D0XG3P1K1S) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0XG3P1K1S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-D0XG3P1K1S', {
+      'send_page_view': true,
+      'cookie_flags': 'SameSite=None;Secure'
+    });
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://elfsightcdn.com" crossorigin>
+  <link rel="dns-prefetch" href="https://elfsightcdn.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=10">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png?v=4">
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/images/favicon.png?v=4">
+  <link rel="shortcut icon" href="/static/images/favicon.ico?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png?v=4">
+</head>
+
+<body data-initial-page="{{ initial_page | default('home') }}">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXFC2WXR"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <!-- =========================================================
+       SPLASH SCREEN LOADER
+  ========================================================= -->
+  <div id="splash-loader" class="splash-loader" aria-label="Loading RZMT" role="dialog" aria-modal="true">
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <img src="/static/images/logo-transparent.png" alt="RZMT." class="splash-logo-img" draggable="false">
+      </div>
+    </div>
+  </div>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- =========================================================
+       NAVBAR — Home | Our Work | Careers | Contact
+  ========================================================= -->
+  <header id="site-header">
+    <div class="wrap bar">
+      <a class="brand-logo-wrap" href="#home" aria-label="RZMT Home">
+        <img src="/static/images/logo-transparent.png" alt="RZMT." class="brand-logo-img">
+      </a>
+
+      <nav class="header-center-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#home" class="nav-item {{ 'active' if (initial_page | default('home')) == 'home' else '' }}" data-nav="home">Home</a></li>
+          <li><a href="#work" class="nav-item {{ 'active' if (initial_page | default('home')) == 'work' else '' }}" data-nav="work">Our Work</a></li>
+          <li><a href="#contact" class="nav-item" data-action="open-careers" id="nav-careers-link"
+              data-nav="careers">Careers</a></li>
+          <li><a href="#contact" class="nav-item {{ 'active' if (initial_page | default('home')) == 'contact' else '' }}" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <a class="nav-talk-link" href="#contact">
+          <span>Let's talk</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+        <button class="menu-toggle" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-drawer">
+      <ul>
+        <li><a href="#home" class="mobile-nav-link {{ 'active' if (initial_page | default('home')) == 'home' else '' }}" data-nav="home">Home</a></li>
+        <li><a href="#work" class="mobile-nav-link {{ 'active' if (initial_page | default('home')) == 'work' else '' }}" data-nav="work">Our Work</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-action="open-careers" id="mob-careers-link"
+            data-nav="careers">Careers</a></li>
+        <li><a href="#contact" class="mobile-nav-link {{ 'active' if (initial_page | default('home')) == 'contact' else '' }}" data-nav="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- =========================================================
+         PAGE 1: HOME
+         Hero + About RZMT + Approach & Core Disciplines
+         + Compact 4 Validation Cards (Directly Above Capabilities)
+         + Capabilities Section (5 Cards) + Focus Callout Card
+    ========================================================= -->
+    <div class="site-page {{ 'active' if (initial_page | default('home')) == 'home' else '' }}" id="page-home" data-route="home">
+
+      <!-- ── Hero ── -->
+      <div class="wrap home-screen-wrap">
+        <div class="home-center-content">
+          <div class="home-eyebrow">
+            <span class="home-eyebrow-dot"></span>
+            <span>Deeptech. Built around reality.</span>
+          </div>
+
+          <div class="home-headline-blend-wrap">
+            <h1 class="home-main-headline">
+              <span class="hl-dark">Technology solutions</span><br>
+              <span class="hl-dark">for</span> <span class="hl-gradient">real-world challenges<span
+                  class="hl-orange">.</span></span>
+            </h1>
+          </div>
+
+          <p class="home-subtext reveal-words">
+            RZMT is a deeptech startup providing technology solutions<br>
+            with AI integration across industries.
+          </p>
+
+          <!-- Single CTA — ice-blue -->
+          <div class="btn-row justify-center">
+            <a class="btn btn-ice" href="#work">
+              <span>Explore our work</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="home-bottom-bar">
+          <span>Software. Hardware. Intelligence.</span>
+          <a class="home-scroll-hint" href="#work" aria-label="Explore Our Work">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── About RZMT Section ── -->
+      <div class="home-company-section">
+        <div class="page-container soft-bg">
+          <div class="wrap">
+            <div class="reveal-on-scroll">
+              <div class="company-header-row">
+                <span class="sub-label"><span class="sub-dot"></span>About RZMT</span>
+                <a href="https://www.linkedin.com/company/rzmt" target="_blank" rel="noopener noreferrer"
+                  class="company-linkedin-badge" aria-label="Connect with RZMT on LinkedIn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28Z" />
+                  </svg>
+                  <span>Connect on LinkedIn</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+              <h2 class="sec-title">Understanding industries.<br><span class="text-blue">Engineering solutions.</span>
+              </h2>
+              <p class="intro-lead reveal-words">RZMT is a deeptech startup working at the intersection of software,
+                connected hardware, automation and AI integration.</p>
+            </div>
+
+            <div class="content-two-col" style="margin-top: 48px;">
+              <div class="reveal-from-left">
+                <h3 style="font-size: 22px; margin-bottom: 14px;">Technology grounded in <span
+                    class="text-blue">practical needs.</span></h3>
+                <p>Our purpose is to develop technology solutions that address practical industry challenges.</p>
+                <p>We begin with the problem and the people working through it. We examine the operating environment,
+                  identify what needs to improve and develop a solution that fits.</p>
+              </div>
+              <div class="reveal-from-right">
+                <h3 style="font-size: 22px; margin-bottom: 14px;">Our engineering <span
+                    class="text-blue">principles</span></h3>
+                <ul class="pdf-bullet-list">
+                  <li>Build around a clear operational need.</li>
+                  <li>Integrate existing technologies and standards where they fit.</li>
+                  <li>Validate assumptions through prototypes and measurements.</li>
+                  <li>Make claims that the evidence supports.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ── Approach & Methodology + Core Disciplines ── -->
+            <div style="margin-top: 80px; padding-top: 60px; border-top: 1px solid var(--line);">
+              <div class="content-two-col align-start">
+                <!-- Left: Approach & Methodology -->
+                <div class="reveal-from-left">
+                  <span class="sub-label"><span class="sub-dot"></span>Approach &amp; Methodology</span>
+                  <h2 class="sec-title">Built around <span class="text-blue">the problem.</span></h2>
+                  <p class="intro-lead" style="margin-bottom: 18px; font-size: 16.5px;">Useful technology begins with
+                    understanding how an industry works.</p>
+                  <p style="margin-bottom: 14px; font-size: 15px; line-height: 1.7; color: var(--muted);">We study its
+                    workflows, constraints and existing systems, then engineer solutions around what the problem
+                    requires.</p>
+                  <p style="font-size: 15px; line-height: 1.7; color: var(--muted);">We bring together software,
+                    connected hardware and automation to address industry challenges — from operational workflows to the
+                    connection between physical assets and digital systems.</p>
+                </div>
+
+                <!-- Right: Core Disciplines -->
+                <div class="reveal-from-right">
+                  <span class="sub-label"><span class="sub-dot"></span>Core Disciplines</span>
+                  <h2 class="sec-title">Software. Hardware.<br><span class="text-blue">AI integration.</span></h2>
+                  <p style="margin-bottom: 20px; font-size: 15px; line-height: 1.7; color: var(--muted);">Our work
+                    connects digital systems with real-world operations, combining the technologies needed for each
+                    solution.</p>
+                  <ul class="pdf-bullet-list" style="font-size: 15px; line-height: 1.8;">
+                    <li><strong>Software &amp; Automation</strong></li>
+                    <li><strong>Connected Hardware &amp; IoT</strong></li>
+                    <li><strong>AI Integration</strong></li>
+                    <li><strong>System Integration</strong></li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- ── From understanding to real-world validation (Compact 4 Cards matching other card sections) ── -->
+              <div style="margin-top: 64px;" class="reveal-on-scroll">
+                <h3 class="sec-title" style="font-size: 26px; margin-bottom: 8px;">From understanding to <span
+                    class="text-blue">real-world validation.</span></h3>
+                <p class="sec-lead" style="margin-bottom: 32px;">Our work progresses through research, system design,
+                  prototyping and real-world validation.</p>
+
+                <div class="validation-cards-grid">
+                  <!-- Step 01: Research -->
+                  <div class="cap-feature-card validation-card reveal-from-left">
+                    <span class="cap-card-border-beam beam-delay-1"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">01</span>
+                        <span class="cap-pill-badge">Step 01</span>
+                      </div>
+                      <div class="cap-card-icon-wrap" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">1. Research</h4>
+                    <p class="cap-card-desc">Direct study of workflows, field constraints, existing software and
+                      operating friction.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Field Site Study</span>
+                      <span class="cap-tag">Friction Audit</span>
+                      <span class="cap-tag">Workflow Mapping</span>
+                    </div>
+                    <div class="cap-card-status">
+                      <span class="cap-status-pulse"></span>
+                      <span>Problem Scoped</span>
+                    </div>
+                  </div>
+
+                  <!-- Step 02: System Design -->
+                  <div class="cap-feature-card validation-card reveal-from-left">
+                    <span class="cap-card-border-beam beam-delay-2"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">02</span>
+                        <span class="cap-pill-badge">Step 02</span>
+                      </div>
+                      <div class="cap-card-icon-wrap" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                          <polyline points="2 17 12 22 22 17" />
+                          <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">2. System Design</h4>
+                    <p class="cap-card-desc">Architecting interoperable data schemas, reliable communications and
+                      workflow logic.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Data Schemas</span>
+                      <span class="cap-tag">Telemetry Edge</span>
+                      <span class="cap-tag">Offline Protocols</span>
+                    </div>
+                    <div class="cap-card-status">
+                      <span class="cap-status-pulse"></span>
+                      <span>Architecture Mapped</span>
+                    </div>
+                  </div>
+
+                  <!-- Step 03: Prototyping -->
+                  <div class="cap-feature-card validation-card reveal-from-right">
+                    <span class="cap-card-border-beam beam-delay-3"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">03</span>
+                        <span class="cap-pill-badge">Step 03</span>
+                      </div>
+                      <div class="cap-card-icon-wrap" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="4" y="4" width="16" height="16" rx="2" />
+                          <rect x="9" y="9" width="6" height="6" />
+                          <line x1="9" y1="1" x2="9" y2="4" />
+                          <line x1="15" y1="1" x2="15" y2="4" />
+                          <line x1="9" y1="20" x2="9" y2="23" />
+                          <line x1="15" y1="20" x2="15" y2="23" />
+                          <line x1="20" y1="9" x2="23" y2="9" />
+                          <line x1="20" y1="14" x2="23" y2="14" />
+                          <line x1="1" y1="9" x2="4" y2="9" />
+                          <line x1="1" y1="14" x2="4" y2="14" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">3. Prototyping</h4>
+                    <p class="cap-card-desc">Bench-testing sensors, software microservices and field telemetry under
+                      actual conditions.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Bench Testing</span>
+                      <span class="cap-tag">Thermal Extremes</span>
+                      <span class="cap-tag">OTA Verification</span>
+                    </div>
+                    <div class="cap-card-status">
+                      <span class="cap-status-pulse"></span>
+                      <span>Bench Tested</span>
+                    </div>
+                  </div>
+
+                  <!-- Step 04: Validation -->
+                  <div class="cap-feature-card validation-card reveal-from-right">
+                    <span class="cap-card-border-beam beam-delay-4"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">04</span>
+                        <span class="cap-pill-badge">Step 04</span>
+                      </div>
+                      <div class="cap-card-icon-wrap" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <polyline points="9 12 11 14 15 10" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">4. Validation</h4>
+                    <p class="cap-card-desc">Rigorous live deployment, empirical measurement and operational proof
+                      before full rollout.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Live Deployment</span>
+                      <span class="cap-tag">24/7 Telemetry</span>
+                      <span class="cap-tag">Operational ROI</span>
+                    </div>
+                    <div class="cap-card-status">
+                      <span class="cap-status-pulse"></span>
+                      <span>Field Verified</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Home Capabilities Section (5 Cards with Continuous Motion) ── -->
+      <div class="home-caps-section">
+        <div class="wrap">
+
+          <!-- Section Header -->
+          <div class="caps-header-block reveal-on-scroll">
+            <span class="sub-label"><span class="sub-dot"></span>Capabilities</span>
+            <h2 class="sec-title">The technologies <span class="text-blue">behind the solution.</span></h2>
+            <p class="intro-lead">We bring together complementary engineering disciplines to address industry
+              requirements.</p>
+          </div>
+
+          <!-- Cards Grid: Cards 01-04 -->
+          <div class="caps-cards-grid">
+
+            <!-- Card 01: Software & Automation -->
+            <div class="cap-feature-card reveal-from-left">
+              <span class="cap-card-border-beam beam-delay-1"></span>
+              <div class="cap-card-top">
+                <div class="cap-card-top-left">
+                  <span class="cap-card-num">01</span>
+                  <span class="cap-pill-badge">Discipline</span>
+                </div>
+                <div class="cap-card-icon-wrap" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="cap-card-title">Software &amp; Automation</h3>
+              <p class="cap-card-desc">Applications and workflows that connect people, tasks and operational
+                information.</p>
+              <div class="cap-card-tags">
+                <span class="cap-tag">Distributed Apps</span>
+                <span class="cap-tag">Process Automation</span>
+                <span class="cap-tag">Task Orchestration</span>
+              </div>
+              <div class="cap-card-status">
+                <span class="cap-status-pulse"></span>
+                <span>Active Framework</span>
+              </div>
+            </div>
+
+            <!-- Card 02: Connected Hardware & IoT -->
+            <div class="cap-feature-card reveal-from-right">
+              <span class="cap-card-border-beam beam-delay-2"></span>
+              <div class="cap-card-top">
+                <div class="cap-card-top-left">
+                  <span class="cap-card-num">02</span>
+                  <span class="cap-pill-badge">Field Edge</span>
+                </div>
+                <div class="cap-card-icon-wrap" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <line x1="9" y1="1" x2="9" y2="4" />
+                    <line x1="15" y1="1" x2="15" y2="4" />
+                    <line x1="9" y1="20" x2="9" y2="23" />
+                    <line x1="15" y1="20" x2="15" y2="23" />
+                    <line x1="20" y1="9" x2="23" y2="9" />
+                    <line x1="20" y1="14" x2="23" y2="14" />
+                    <line x1="1" y1="9" x2="4" y2="9" />
+                    <line x1="1" y1="14" x2="4" y2="14" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="cap-card-title">Connected Hardware &amp; IoT</h3>
+              <p class="cap-card-desc">Devices and systems that connect physical assets and field activity with digital
+                operations.</p>
+              <div class="cap-card-tags">
+                <span class="cap-tag">Hardware Container Sensors</span>
+                <span class="cap-tag">Field Edge Compute</span>
+                <span class="cap-tag">Cellular Telemetry</span>
+              </div>
+              <div class="cap-card-status">
+                <span class="cap-status-pulse"></span>
+                <span>Hardware Connected</span>
+              </div>
+            </div>
+
+            <!-- Card 03: AI Integration -->
+            <div class="cap-feature-card reveal-from-left">
+              <span class="cap-card-border-beam beam-delay-3"></span>
+              <div class="cap-card-top">
+                <div class="cap-card-top-left">
+                  <span class="cap-card-num">03</span>
+                  <span class="cap-pill-badge">Intelligence</span>
+                </div>
+                <div class="cap-card-icon-wrap" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8" />
+                    <path d="M6 14v1a6 6 0 0 0 12 0v-1" />
+                    <line x1="12" y1="20" x2="12" y2="22" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="cap-card-title">AI Integration</h3>
+              <p class="cap-card-desc">Integrating AI into technology solutions to support analysis, verification and
+                operational decisions.</p>
+              <div class="cap-card-tags">
+                <span class="cap-tag">Computer Vision</span>
+                <span class="cap-tag">Anomaly Verification</span>
+                <span class="cap-tag">Decision Engines</span>
+              </div>
+              <div class="cap-card-status">
+                <span class="cap-status-pulse"></span>
+                <span>Model Pipeline</span>
+              </div>
+            </div>
+
+            <!-- Card 04: System Integration -->
+            <div class="cap-feature-card reveal-from-right">
+              <span class="cap-card-border-beam beam-delay-4"></span>
+              <div class="cap-card-top">
+                <div class="cap-card-top-left">
+                  <span class="cap-card-num">04</span>
+                  <span class="cap-pill-badge">Ecosystem</span>
+                </div>
+                <div class="cap-card-icon-wrap" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="5" cy="6" r="2" />
+                    <circle cx="19" cy="6" r="2" />
+                    <circle cx="5" cy="18" r="2" />
+                    <circle cx="19" cy="18" r="2" />
+                    <path d="M7 6h10M7 18h10M5 8v8M19 8v8" />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="cap-card-title">System Integration</h3>
+              <p class="cap-card-desc">Connecting components and existing systems so information can move across a
+                coordinated workflow.</p>
+              <div class="cap-card-tags">
+                <span class="cap-tag">Interoperable APIs</span>
+                <span class="cap-tag">Data Schema Bridge</span>
+                <span class="cap-tag">Coordinated Flow</span>
+              </div>
+              <div class="cap-card-status">
+                <span class="cap-status-pulse"></span>
+                <span>Synchronized</span>
+              </div>
+            </div>
+
+            <!-- Card 05: Built around what the solution requires (Hero Spanning Card) -->
+            <div class="cap-feature-card cap-card-hero reveal-on-scroll">
+              <span class="cap-card-border-beam beam-delay-5"></span>
+              <div class="cap-hero-grid">
+                <div>
+                  <div class="cap-card-top" style="margin-bottom: 14px;">
+                    <div class="cap-card-top-left">
+                      <span class="cap-card-num">05</span>
+                      <span class="cap-pill-badge">Integration Principle</span>
+                    </div>
+                    <div class="cap-card-icon-wrap" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                      </svg>
+                    </div>
+                  </div>
+                  <h3 class="cap-card-title" style="font-size: 24px;">Built around what the solution requires</h3>
+                  <p class="cap-card-desc" style="font-size: 16px;">Our work connects digital systems with real-world
+                    operations, combining the technologies needed for each solution.</p>
+                  <div class="cap-card-tags" style="margin-top: 16px; margin-bottom: 0;">
+                    <span class="cap-tag">End-to-End Delivery</span>
+                    <span class="cap-tag">Operational Integrity</span>
+                    <span class="cap-tag">Real-World Ready</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="caps-integration-bridge"
+                    style="width: 100%; justify-content: space-between; margin-bottom: 16px;">
+                    <span class="bridge-tag">Digital Systems</span>
+                    <div class="bridge-flow">
+                      <span class="bridge-line"></span>
+                      <span class="bridge-node"></span>
+                      <span class="bridge-line"></span>
+                    </div>
+                    <span class="bridge-tag">Real-World Operations</span>
+                  </div>
+                  <div class="caps-convergence-pills">
+                    <span class="conv-pill"><span class="conv-dot"></span>Software &amp; Automation</span>
+                    <span class="conv-pill"><span class="conv-dot"></span>Connected IoT</span>
+                    <span class="conv-pill"><span class="conv-dot"></span>AI Models</span>
+                    <span class="conv-pill"><span class="conv-dot"></span>Integrated Systems</span>
+                  </div>
+                  <div class="cap-card-status" style="margin-top: 18px;">
+                    <span class="cap-status-pulse"></span>
+                    <span>Continuous Execution &amp; Verification</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /caps-cards-grid -->
+
+          <!-- ── Focus Callout Card (Placed After Capabilities Details) ── -->
+          <div class="focus-callout-card reveal-on-scroll">
+            <p class="focus-callout-text"><strong>Our current focus: Out-of-Home advertising.</strong> We are applying
+              this approach through TAARAA OS™.</p>
+            <a class="btn" href="#work">Explore Our Work</a>
+          </div>
+
+        </div><!-- /wrap -->
+      </div><!-- /home-caps-section -->
+
+    </div><!-- /page-home -->
+    <!-- =========================================================
+         PAGE 2: OUR WORK
+         Row 1: Flagship Platform Header
+         Row 2: Building OOH RAIL™ Box (Left) + Technician Video (Right) [Same Slide]
+         Row 3: TAARAA OS™ Platform Box with 3 Inner Approach Cards
+    ========================================================= -->
+    <div class="site-page {{ 'active' if (initial_page | default('home')) == 'work' else '' }}" id="page-work" data-route="work">
+      <div class="page-container soft-bg">
+        <div class="wrap">
+
+          <!-- Flagship Platform Header -->
+          <div class="reveal-from-left" style="margin-bottom: 32px;">
+            <span class="sub-label"><span class="sub-dot"></span>Flagship Platform</span>
+            <h2 class="sec-title">One industry.<br><span class="text-blue">A connected approach.</span></h2>
+            <p class="intro-lead">Our first flagship solution addresses Out-of-Home advertising.</p>
+          </div>
+
+          <!-- ROW 1: Building OOH RAIL™ Box (Left) + Technician Video (Right) — Moves Together with Same Slide -->
+          <div class="work-rail-video-row reveal-on-scroll">
+            <!-- Left: Building OOH RAIL™ Box -->
+            <div class="ooh-rail-block">
+              <h3 class="ooh-rail-title">Building OOH RAIL™</h3>
+              <div class="ooh-rail-sub">Shared Infrastructure. Accountable Execution.</div>
+              <p>RZMT™ is developing OOH RAIL™—shared, interoperable infrastructure connecting outdoor advertising
+                assets, stakeholders and transactions.</p>
+              <p>Our new industrial solution, TAARAA OS™, is our unified operating platform for Static OOH, Transit OOH,
+                DOOH and pDOOH within the Out-of-Home advertising industry. It runs on the OOH rail built by RZMT™.</p>
+              <p>The rail is designed to connect existing assets, software and service providers through a common
+                evidence and workflow framework.</p>
+            </div>
+
+            <!-- Right: Technician Video (Placed Right Side of Building OOH Rail box) -->
+            <div class="work-video-wrapper">
+              <video class="work-video" autoplay muted loop playsinline poster="/static/images/logo-transparent.png">
+                <source src="/static/images/Technician_inspecting_digital_billboard.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+
+          <!-- ROW 2: TAARAA OS™ Box with 3 Inner Approach Cards -->
+          <div class="reveal-on-scroll" style="margin-top: 48px;">
+            <div class="taaraa-card">
+              <h3 class="taaraa-card-title">TAARAA OS™</h3>
+              <div class="taaraa-sub"
+                style="font-size: 16px; font-weight: 600; color: var(--blue); margin-bottom: 12px;">Connecting the OOH
+                ecosystem.</div>
+              <p class="taaraa-card-lead">An industry operating system designed to connect independent participants,
+                physical assets and field evidence through interoperable digital workflows.</p>
+
+              <!-- 3 Differentiating Approach Cards Integrated INSIDE TAARAA OS Box -->
+              <div class="taaraa-inner-diff-section">
+                <div class="taaraa-diff-sub"><span class="sub-dot"></span>Our Differentiating Approach</div>
+                <h4 class="taaraa-diff-title">Built for verification and <span class="text-blue">accountability.</span>
+                </h4>
+
+                <!-- Aligned 3-Column Grid of Cards Inside TAARAA OS -->
+                <div class="taaraa-inner-cards-grid">
+                  <!-- Card 01: Corroborated physical evidence -->
+                  <div class="cap-feature-card taaraa-inner-card">
+                    <span class="cap-card-border-beam beam-delay-1"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">01</span>
+                        <span class="cap-pill-badge">VERIFICATION</span>
+                      </div>
+                      <div class="card-icon-soft" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">Corroborated physical evidence</h4>
+                    <p class="cap-card-desc">Scheduled hardware container captures are validated via telemetry
+                      cross-validation with field verification and linked to the asset and campaign.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Hardware Container</span>
+                      <span class="cap-tag">Field Verification</span>
+                      <span class="cap-tag">Telemetry Cross-Validation</span>
+                    </div>
+                    <div class="taaraa-card-footer-status">
+                      <span class="sub-dot"></span>
+                      <span>Physical Evidence Linked</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 02: Accountability across the delivery chain -->
+                  <div class="cap-feature-card taaraa-inner-card">
+                    <span class="cap-card-border-beam beam-delay-2"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">02</span>
+                        <span class="cap-pill-badge">AUDIT TRAIL</span>
+                      </div>
+                      <div class="card-icon-soft" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                          <circle cx="9" cy="7" r="4" />
+                          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">Accountability across the delivery chain</h4>
+                    <p class="cap-card-desc">Stakeholder work is traceable, from production and installation to
+                      maintenance and campaign verification.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Traceable Work</span>
+                      <span class="cap-tag">Production &amp; Install</span>
+                      <span class="cap-tag">Maintenance Audit</span>
+                    </div>
+                    <div class="taaraa-card-footer-status">
+                      <span class="sub-dot"></span>
+                      <span>Full Delivery Traceability</span>
+                    </div>
+                  </div>
+
+                  <!-- Card 03: Evidence-linked transactions -->
+                  <div class="cap-feature-card taaraa-inner-card">
+                    <span class="cap-card-border-beam beam-delay-3"></span>
+                    <div class="cap-card-top">
+                      <div class="cap-card-top-left">
+                        <span class="cap-card-num">03</span>
+                        <span class="cap-pill-badge">SETTLEMENT</span>
+                      </div>
+                      <div class="card-icon-accent" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="5" width="20" height="14" rx="2" />
+                          <path d="M2 10h20" />
+                        </svg>
+                      </div>
+                    </div>
+                    <h4 class="cap-card-title">Evidence-linked transactions</h4>
+                    <p class="cap-card-desc">Payment eligibility is based on verified work, enabling instant payouts
+                      through supported payment rails and eligible refunds to the respective payers.</p>
+                    <div class="cap-card-tags">
+                      <span class="cap-tag">Verified Payouts</span>
+                      <span class="cap-tag">Payment Rails</span>
+                      <span class="cap-tag">Automated Refunds</span>
+                    </div>
+                    <div class="taaraa-card-footer-status">
+                      <span class="sub-dot"></span>
+                      <span>Instant Settlement Rails</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAARAA OS Footer & Action Button -->
+              <div
+                style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(200, 218, 240, 0.95);">
+                <span class="taaraa-meta" style="font-size: 13.5px; color: #5A6A80;">In development · Initial focus:
+                  Static OOH</span>
+                <a class="btn" href="#contact">Explore a Collaboration</a>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /wrap -->
+      </div><!-- /page-container -->
+
+      <!-- Collaboration CTA Banner -->
+      <div class="caps-cta-wrap" style="background:#F7F9FC;">
+        <div class="wrap">
+          <div class="text-center reveal-on-scroll"
+            style="padding: 48px; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--card-radius);">
+            <span class="sub-label"><span class="sub-dot"></span>Collaboration</span>
+            <h2 class="sec-title" style="font-size: 32px;">Let's build with <span class="text-blue">purpose.</span></h2>
+            <p class="sec-lead mx-auto" style="margin-bottom: 28px;">Connect with RZMT to discuss a technology
+              requirement, product opportunity or industry collaboration.</p>
+            <div class="btn-row justify-center" style="gap: 14px;">
+              <a class="btn" href="#contact">Start a Conversation</a>
+              <button type="button" class="btn btn-ice" id="btn-career-info">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                </svg>
+                <span>Career Info</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-work -->
+    <!-- =========================================================
+         PAGE 3: CONTACT
+    ========================================================= -->
+    <div class="site-page {{ 'active' if (initial_page | default('home')) == 'contact' else '' }}" id="page-contact" data-route="contact">
+      <div class="page-container">
+        <div class="wrap">
+          <div class="contact-layout">
+            <!-- Left: Info -->
+            <div class="reveal-from-left">
+              <span class="sub-label"><span class="sub-dot"></span>Get In Touch</span>
+              <h2 class="sec-title">Let's discuss what <span class="text-blue">needs to work better.</span></h2>
+              <p class="intro-lead" style="margin-bottom: 20px;">Have an industry challenge, a technology requirement or
+                an opportunity to collaborate?</p>
+              <h3 style="font-size: 20px; margin-bottom: 12px; color: var(--text);">Start with <span
+                  class="text-blue">the problem.</span></h3>
+              <p>Tell us what you are working on, the problem you are facing and what a useful outcome would look like.
+              </p>
+              <p>Fill in the form and we will get back to you. You will receive an acknowledgement email as soon as your
+                message is submitted.</p>
+              <!-- Direct Contact Information -->
+              <div class="contact-details-grid">
+                <!-- Phone -->
+                <a href="tel:+917305881753" class="contact-info-card">
+                  <div class="contact-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </div>
+                  <div class="contact-info-content">
+                    <span class="contact-info-label">Phone</span>
+                    <span class="contact-info-val">+91 73058 81753</span>
+                  </div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:teams@rzmt.co.in" class="contact-info-card">
+                  <div class="contact-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </div>
+                  <div class="contact-info-content">
+                    <span class="contact-info-label">Email</span>
+                    <span class="contact-info-val">teams@rzmt.co.in</span>
+                  </div>
+                </a>
+
+                <!-- Corporate Address -->
+                <div class="contact-info-card">
+                  <div class="contact-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <div class="contact-info-content">
+                    <span class="contact-info-label">Office Address</span>
+                    <span class="contact-info-val">No 147/2 Peter’s road, Gopalapuram, Chennai – 600086</span>
+                  </div>
+                </div>
+
+                <!-- Compact Location Map -->
+                <div class="contact-map-wrapper">
+                  <div class="contact-map-header">
+                    <span class="contact-map-title">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>Location Map &bull; Chennai</span>
+                    </span>
+                    <a href="https://maps.google.com/?q=147/2+Peters+Road+Gopalapuram+Chennai+600086" target="_blank"
+                      rel="noopener noreferrer" class="contact-map-link">
+                      <span>Open in Maps</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                      </svg>
+                    </a>
+                  </div>
+                  <div class="contact-map-frame">
+                    <iframe title="RZMT Office Location Map"
+                      src="https://maps.google.com/maps?q=147/2+Peters+Road+Gopalapuram+Chennai+600086&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                      width="100%" height="190" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Form -->
+            <form class="contact-form reveal-from-right" id="enquiry-form" novalidate>
+              <div class="form-group">
+                <label for="f-name">Your Name *</label>
+                <input type="text" id="f-name" required autocomplete="name" placeholder="Alex Morgan">
+              </div>
+              <div class="form-group">
+                <label for="f-email">Email Address *</label>
+                <input type="email" id="f-email" required autocomplete="email" placeholder="alex@company.com">
+              </div>
+              <div class="form-group">
+                <label for="f-company">Company — Optional</label>
+                <input type="text" id="f-company" autocomplete="organization" placeholder="Your Organization">
+              </div>
+              <div class="form-group">
+                <label for="f-topic">I'd Like to Discuss</label>
+                <select id="f-topic">
+                  <option value="Technology Requirement">Technology Requirement</option>
+                  <option value="Industry Collaboration">Industry Collaboration</option>
+                  <option value="TAARAA OS">TAARAA OS</option>
+                  <option value="Job Opening">Job Opening</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="f-challenge">Your Message *</label>
+                <textarea id="f-challenge" required
+                  placeholder="Describe what you are working on, the challenge you face, and what a useful outcome looks like..."></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn" id="btn-get-started" style="width:100%; justify-content:center;">
+                  <span id="btn-get-started-text">Send Message</span>
+                  <svg id="btn-get-started-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+              <div id="enquiry-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+
+            <!-- Form success state -->
+            <div class="form-success-state" id="form-success">
+              <div class="form-success-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </div>
+              <h4>Message Sent!</h4>
+              <p>Thank you for reaching out. We have received your message and sent an acknowledgement to your email.
+                Our
+                team will get back to you shortly.</p>
+              <button type="button" class="btn btn-ice" id="btn-send-another" style="margin-top:1.5rem;">Send Another
+                Enquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-contact -->
+  </main>
+
+  <!-- =========================================================
+       CAREERS SLIDE PANEL (right-side toggle, opened from
+       "Career Info" button in Our Work OR "Job Opening" in Contact)
+  ========================================================= -->
+  <div class="career-panel-backdrop" id="careerBackdrop" aria-hidden="true"></div>
+
+  <aside class="career-panel" id="careerPanel" role="dialog" aria-modal="true" aria-label="Careers at RZMT">
+    <!-- Header -->
+    <div class="career-panel-header">
+      <div class="career-panel-header-left">
+        <h3 class="career-panel-title">Careers at RZMT</h3>
+      </div>
+      <div class="career-panel-header-actions">
+        <a href="/admin" class="career-admin-btn" title="Admin Portal" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path
+              d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm10-10V7a4 4 0 0 0-8 0v4h8z" />
+          </svg>
+          <span>Admin Login</span>
+        </a>
+        <button class="career-panel-close" id="careerPanelClose" aria-label="Close careers panel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Candidate User Status Bar -->
+    <div class="career-user-bar" id="careerUserBar">
+      <!-- Guest State -->
+      <div id="candidateGuestRow" class="candidate-bar-row">
+        <div class="candidate-bar-text"><span class="candidate-pill">Candidate</span></div>
+        <button type="button" class="btn-candidate-auth" id="btnOpenCandidateAuth">Sign In / Register</button>
+      </div>
+
+      <!-- Logged-in State -->
+      <div id="candidateActiveRow" class="candidate-bar-row" style="display:none;">
+        <div class="candidate-user-meta">
+          <div class="candidate-avatar" id="candidateAvatarInitials">U</div>
+          <div class="candidate-details">
+            <div class="candidate-name" id="candidateNameBadge">Candidate Name</div>
+            <div class="candidate-email" id="candidateEmailBadge">candidate@example.com</div>
+          </div>
+        </div>
+        <button type="button" class="btn-candidate-logout" id="btnCandidateLogout" title="Sign out">Logout</button>
+      </div>
+
+      <!-- Navigation Tabs (Openings / My Applications) -->
+      <div class="career-subnav-tabs" id="careerSubnavTabs" style="display:none;">
+        <button type="button" class="btn-subnav active" id="tabOpeningsBtn">Open Roles (<span
+            id="panelOpeningsCount">0</span>)</button>
+        <button type="button" class="btn-subnav" id="tabMyAppsBtn">My Applications (<span
+            id="panelMyAppsCount">0</span>)</button>
+      </div>
+    </div>
+
+    <!-- Panel Body with Openings and Candidate Application Tracking -->
+    <div class="career-panel-body">
+      <!-- Openings View -->
+      <div id="careerViewOpenings">
+        <div class="career-roles-list" id="openingsListContainer">
+          <p class="career-panel-empty">Loading active openings...</p>
+        </div>
+
+        <div class="career-panel-speculative" style="margin-top: 24px;">
+          <p><strong>Don't see your discipline listed?</strong><br>
+            We are always interested in exceptional talent across embedded hardware, IoT firmware, computer vision, and
+            systems engineering.
+          </p>
+          <a class="btn btn-ice" href="#contact" id="careerContactLink"
+            style="font-size:12px; padding:6px 14px; display:inline-flex;">Direct Inquiry</a>
+        </div>
+      </div>
+
+      <!-- My Applications View (Track Status) -->
+      <div id="careerViewMyApps" style="display:none;">
+        <div id="myAppsListContainer">
+          <p class="career-panel-empty">You haven't submitted any applications yet.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- APPLICATION FORM SLIDE PANEL (Opens on left side on desktop, right side on mobile) -->
+  <aside class="application-panel" id="applicationPanel" role="dialog" aria-modal="true"
+    aria-label="Job Application Form">
+    <div class="application-panel-header" style="display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <h3 style="font-size:17px; font-weight:700; color:#0F172A; margin:0; letter-spacing:-0.01em;">Application Form
+        </h3>
+        <span style="font-size:11.5px; color:#64748B;">Careers at RZMT</span>
+      </div>
+      <button class="career-panel-close" id="applicationPanelClose" aria-label="Close application form">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="application-panel-body">
+      <div class="app-job-header">
+        <span class="app-job-badge">Position Applied For</span>
+        <h4 class="app-job-title" id="appTargetJobTitle">Position Title</h4>
+        <p class="app-job-dept" id="appTargetJobDept">Department · Location</p>
+      </div>
+
+      <div id="applicationErrorAlert" class="alert-error" style="display:none; margin-bottom:16px;"></div>
+
+      <form id="candidateApplicationForm">
+        <input type="hidden" id="appOpeningId" value="">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="appCandidateName"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Full Name
+            *</label>
+          <input type="text" id="appCandidateName" class="form-input"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="appCandidateEmail"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Email Address
+            *</label>
+          <input type="email" id="appCandidateEmail" class="form-input"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="appCandidatePhone"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Phone Number
+            *</label>
+          <input type="tel" id="appCandidatePhone" class="form-input" placeholder="+91 98765 43210"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="appCandidateExp"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Years of
+            Experience / Current Role</label>
+          <input type="text" id="appCandidateExp" class="form-input" placeholder="e.g. 3 years · Firmware Engineer"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;">
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="appCandidatePortfolio"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Portfolio /
+            LinkedIn / GitHub</label>
+          <input type="url" id="appCandidatePortfolio" class="form-input"
+            placeholder="https://linkedin.com/in/... or github link"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;">
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="appCandidateResume"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Attach Resume / CV
+            *</label>
+          <div class="file-upload-box" id="dropAreaResume">
+            <input type="file" id="appCandidateResume" name="resume" accept=".pdf,.doc,.docx" required
+              style="display:none;">
+            <label for="appCandidateResume" class="file-upload-label" id="fileUploadLabel"
+              style="display:flex; align-items:center; gap:12px; cursor:pointer;">
+              <div class="file-upload-icon-wrap"
+                style="width:38px; height:38px; border-radius:8px; background:#EEF3F9; border:1px solid #D5E1EE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D4A8B" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <div style="line-height:1.35; overflow:hidden;">
+                <span id="fileUploadName"
+                  style="display:block; font-size:13px; font-weight:600; color:#0F172A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Upload
+                  Resume (PDF / DOC)</span>
+                <span style="display:block; font-size:11px; color:#64748B;">Upload your CV / Resume</span>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label" for="appCandidateNotes"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Why RZMT / Note
+            for Engineering Team</label>
+          <textarea id="appCandidateNotes" class="form-textarea"
+            placeholder="Tell us about relevant projects, systems you've built, or what interests you at RZMT..."
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px; min-height:80px;"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="btnSubmitApplication"
+          style="width:100%; padding:14px; background:#0D4A8B; color:#fff; border:none; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 14px rgba(13, 74, 139,0.25); transition:all 0.2s;">
+          <span>Submit</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- CANDIDATE AUTH MODAL (Sign In / Register) -->
+  <div class="candidate-modal-backdrop" id="candidateAuthModal">
+    <div class="candidate-modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+        <h3 style="font-size:18px; font-weight:700; color:#0F172A;" id="authModalHeading">Candidate Portal</h3>
+        <button type="button" class="career-panel-close" id="btnCloseAuthModal"
+          style="width:30px; height:30px; margin:0; border:none; background:none; cursor:pointer; font-size:18px;">✕</button>
+      </div>
+
+      <div id="authAlertError" class="alert-error"
+        style="display:none; margin-bottom:16px; background:#FEF2F2; color:#EF4444; padding:10px 14px; border-radius:8px; font-size:13px; border:1px solid #FECACA;">
+      </div>
+
+      <!-- Candidate Sign In Form -->
+      <form id="formCandidateSignIn">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="txtSignInEmail"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Email
+            Address</label>
+          <input type="email" id="txtSignInEmail" class="form-input" placeholder="your.name@example.com"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label" for="txtSignInPassword"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Password</label>
+          <input type="password" id="txtSignInPassword" class="form-input" placeholder="••••••••"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <button type="submit" class="btn-primary"
+          style="width:100%; padding:12px; background:#0D4A8B; color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">Sign
+          In to Apply</button>
+        <div class="auth-switch-prompt">
+          <span>New candidate?</span>
+          <a href="javascript:void(0)" class="auth-hover-link" id="linkToRegister">New Register →</a>
+        </div>
+      </form>
+
+      <!-- Candidate Register Form -->
+      <form id="formCandidateRegister" style="display:none;">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="txtRegName"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Full Name
+            *</label>
+          <input type="text" id="txtRegName" class="form-input" placeholder="e.g. Rahul Sharma"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="txtRegEmail"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Email Address
+            *</label>
+          <input type="email" id="txtRegEmail" class="form-input" placeholder="your.name@example.com"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="txtRegPhone"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Phone
+            Number</label>
+          <input type="tel" id="txtRegPhone" class="form-input" placeholder="+91 98765 43210"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;">
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label" for="txtRegPassword"
+            style="display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#0F172A;">Create Password
+            *</label>
+          <input type="password" id="txtRegPassword" class="form-input" placeholder="At least 4 characters"
+            minlength="4"
+            style="width:100%; padding:10px 14px; border:1px solid #CBD5E1; border-radius:8px; font-size:14px;"
+            required>
+        </div>
+        <button type="submit" class="btn-primary"
+          style="width:100%; padding:12px; background:#0D4A8B; color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer;">Create
+          Account & Continue</button>
+        <div class="auth-switch-prompt">
+          <span>Already registered?</span>
+          <a href="javascript:void(0)" class="auth-hover-link" id="linkToSignIn">← Back to Sign In</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMPACT WHITE FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand-lockup">
+          <a class="brand-logo-wrap" href="#home" aria-label="RZMT Home">
+            <img src="/static/images/logo-transparent.png" alt="RZMT." class="brand-logo-img">
+          </a>
+          <p>Technology solutions with AI integration.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#work">Our Work</a></li>
+            <li><a href="#contact" data-action="open-careers" data-nav="careers">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-legal">
+          <a href="#privacy" id="open-privacy-btn">Privacy</a>
+          <span class="sep">|</span>
+          <a href="#terms" id="open-terms-btn">Terms</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 RZMT. All rights reserved.</p>
+        <p class="footer-tagline">Deeptech. Built around reality.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-heading">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="close-privacy-btn" aria-label="Close Privacy Modal">&times;</button>
+      <span class="sub-label"><span class="sub-dot"></span>Information Policy</span>
+      <h2 id="privacy-heading">Privacy</h2>
+      <p><strong>How this website handles information.</strong></p>
+      <h3>Enquiries</h3>
+      <p>The enquiry form prepares text in your browser. This version does not send enquiries to RZMT or store them on a
+        company server. Copying places the text on your clipboard; saving downloads a text file to your device.</p>
+      <h3>Analytics and tracking</h3>
+      <p>This website does not include advertising trackers or analytics scripts. Fonts and website assets are served
+        with the site.</p>
+      <h3>Hosting</h3>
+      <p>The hosting service may process technical request information and authentication details needed to serve and
+        protect the website. Its own terms and privacy information apply to that processing.</p>
+      <h3>Updates</h3>
+      <p>This notice will be updated when the website's contact or data-handling features change.</p>
+    </div>
+  </div>
+
+  <!-- TERMS MODAL -->
+  <div class="modal-backdrop" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-heading">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="close-terms-btn" aria-label="Close Terms Modal">&times;</button>
+      <span class="sub-label"><span class="sub-dot"></span>Legal Information</span>
+      <h2 id="terms-heading">Terms</h2>
+      <p><strong>About the information presented here.</strong></p>
+      <h3>Purpose</h3>
+      <p>This website introduces RZMT, its technology focus and work in development. Its content is general information.
+      </p>
+      <h3>Work in development</h3>
+      <p>TAARAA OS™ is presented as a solution in development. Descriptions communicate its intended direction and
+        do not establish product availability, certification or independently verified performance.</p>
+      <h3>Project enquiries</h3>
+      <p>Website content is not a commercial quotation or a project agreement. Scope, delivery and commercial terms are
+        established separately for each engagement.</p>
+      <h3>Names and materials</h3>
+      <p>RZMT and TAARAA OS™ identify the company and its work. Product names, website text and illustrations
+        should be used with appropriate permission.</p>
+    </div>
+  </div>
+
+  <!-- Elfsight WhatsApp Chat | Untitled WhatsApp Chat -->
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <div class="elfsight-app-2ced3649-99b6-4ae2-a284-0be048bb87cc" data-elfsight-app-lazy></div>
+
+  <script src="/static/script.js?v=10"></script>
+</body>
+
+</html>

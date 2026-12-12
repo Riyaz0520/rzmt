@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="admin-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RZMT — Careers & Admin Portal</title>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MXFC2WXR');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0XG3P1K1S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-D0XG3P1K1S', {
+      'send_page_view': true,
+      'cookie_flags': 'SameSite=None;Secure'
+    });
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png?v=4">
+  <link rel="icon" type="image/png" sizes="512x512" href="/static/images/favicon.png?v=4">
+  <link rel="shortcut icon" href="/static/images/favicon.ico?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://elfsightcdn.com" crossorigin>
+  <link rel="dns-prefetch" href="https://elfsightcdn.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=10">
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXFC2WXR"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Top Navigation -->
+  <header class="admin-navbar">
+    <div class="nav-brand">
+      <img src="/static/images/logo-transparent.png" alt="RZMT Logo" class="nav-logo">
+      <span class="portal-badge">Careers Admin</span>
+      <span id="dbBadge" style="font-size:11px; font-weight:600; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:5px;">
+        <span style="width:6px; height:6px; border-radius:50%; background:#10B981;"></span>
+        <span>System Online</span>
+      </span>
+    </div>
+    <div class="nav-actions">
+      <a href="/" class="btn-link">← View Website</a>
+      <div id="authActions" style="display:none; align-items:center; gap:12px;">
+        <span style="font-size:13px; font-weight:600; color:var(--text-muted);">Admin Logged In</span>
+        <button id="btnLogout" class="btn-outline">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Area -->
+  <main class="main-wrap">
+    
+    <!-- Login Screen (shown when logged out) -->
+    <div id="loginSection" class="login-container" style="display:none;">
+      <img src="/static/images/logo-transparent.png" alt="RZMT" class="login-logo">
+      <h2 class="login-title">Admin Portal Login</h2>
+      <p class="login-sub">Manage job openings and candidate applications</p>
+
+      <div id="loginError" class="alert-error"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="txtUsername">Username or Admin Email</label>
+          <input type="text" id="txtUsername" class="form-input" placeholder="Enter username or email" required autofocus>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="txtPassword">Password</label>
+          <input type="password" id="txtPassword" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary" id="btnSubmitLogin">
+          <span>Sign In as Admin</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Admin Dashboard (shown when logged in) -->
+    <div id="dashboardSection" style="display:none;">
+
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <!-- TOP EXECUTIVE COMMAND BAR & LIVE DATA METRICS                    -->
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <div class="dashboard-header" style="align-items:center; margin-bottom:20px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div class="visitor-live-pill" style="background:#F0FDF4; border:1px solid #BBF7D0; color:#166534;">
+              <span class="live-dot-pulse" style="background:#22C55E;"></span>
+              <span>LIVE ANALYTICS</span>
+            </div>
+            <div class="status-online-pill" id="headerOnlinePill">
+              <span class="online-beacon-pulse"></span>
+              <span><strong id="statOnlineNowHeader">0</strong> Active Online Now</span>
+            </div>
+          </div>
+          <h1 class="dash-title">Website Analytics & Admin Portal</h1>
+          <p class="dash-subtitle">Real-time visitor activity alongside candidate profiles and recruitment management.</p>
+          <div id="inlineStatusNote" style="display:none; margin-top:6px; font-size:12.5px; font-weight:600; color:#059669;"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <a href="/api/admin/export/ga-realtime-csv" class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;" title="Export current realtime metrics to CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Live Data CSV</span>
+          </a>
+          <a href="/api/admin/export/users-csv" class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;" title="Export registered candidates to CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Users CSV</span>
+          </a>
+          <!-- Live Tracking Toolbar Controls -->
+          <div style="display:flex; align-items:center; gap:8px; background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:4px 8px;">
+            <button class="btn-autorefresh-toggle" id="btnToggleAutoRefresh" title="Click to pause/resume live tracking" style="border:none; padding:4px 6px; background:transparent;">
+              <span class="online-beacon-pulse" id="pulseAutoRefresh"></span>
+              <span id="textAutoRefresh" style="font-weight:700;">LIVE (<span id="countSecsDisplay">10s</span>)</span>
+            </button>
+            <select id="selectRefreshInterval" class="form-input" style="padding:4px 6px; font-size:12px; height:auto; width:auto; border-radius:6px; background:#FFFFFF;" title="Live sync frequency">
+              <option value="5">5s (Rapid)</option>
+              <option value="10" selected>10s</option>
+              <option value="15">15s</option>
+              <option value="30">30s</option>
+              <option value="0">Pause</option>
+            </select>
+            <button class="btn-action-icon" id="btnToggleSound" title="Toggle sound alerts on new application" style="padding:4px 6px; font-size:13px;">
+              <span id="soundIcon">🔔</span>
+            </button>
+            <button class="btn-action-icon" id="btnManualSync" title="Sync now" style="padding:4px 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="syncSpinIcon"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+            <span id="lastSyncedTime" style="font-size:11px; color:var(--text-muted); padding-left:4px;">Synced: Just now</span>
+          </div>
+          <button class="btn-primary w-auto" id="btnNewOpening">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Post Opening</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Key Overall Activity Metric Cards -->
+      <div class="visitor-stats-grid-5" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom:24px;">
+        <!-- Card 1: Overall Website Users -->
+        <div class="vstat-card" style="border-left: 3.5px solid #10B981; background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%);">
+          <div class="vstat-icon-wrap bg-emerald-subtle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="vstat-meta">
+            <span class="vstat-label" style="color:#065F46;">Overall Users Count</span>
+            <div class="vstat-number text-emerald" id="statOverallUsers">0</div>
+            <span class="vstat-foot" style="color:#047857;">All-time unique visitors</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Overall User Activity Total Count -->
+        <div class="vstat-card" style="border-left: 3.5px solid #2563EB; background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);">
+          <div class="vstat-icon-wrap bg-blue-subtle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="vstat-meta">
+            <span class="vstat-label" style="color:#1E40AF;">Overall Activity Count</span>
+            <div class="vstat-number" id="statOverallActivity" style="color:#1D4ED8;">0</div>
+            <span class="vstat-foot" style="color:#2563EB;">Total user visits & hits</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Total Page Views -->
+        <div class="vstat-card">
+          <div class="vstat-icon-wrap bg-indigo-subtle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="vstat-meta">
+            <span class="vstat-label">Total Page Views</span>
+            <div class="vstat-number" id="statGAPageViews30d">0</div>
+            <span class="vstat-foot">Cumulative page impressions</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Active Right Now -->
+        <div class="vstat-card">
+          <div class="vstat-icon-wrap" style="background:#F3E8FF;">
+            <span class="online-beacon-pulse" style="width:12px; height:12px; background:#9333EA;"></span>
+          </div>
+          <div class="vstat-meta">
+            <span class="vstat-label">Active Users Online</span>
+            <div class="vstat-number" id="statActiveUsersNow">0</div>
+            <span class="vstat-foot">Currently active on site</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Registered Candidates -->
+        <div class="vstat-card">
+          <div class="vstat-icon-wrap" style="background:#FEF3C7;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="vstat-meta">
+            <span class="vstat-label" style="color:#92400E;">Registered Candidates</span>
+            <div class="vstat-number" id="statTotalUsers" style="color:#B45309;">0</div>
+            <span class="vstat-foot" style="color:#92400E;">Verified user accounts</span>
+          </div>
+        </div>
+
+        <!-- Card 6: Job Applications -->
+        <div class="vstat-card">
+          <div class="vstat-icon-wrap" style="background:#F0FDF4;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="vstat-meta">
+            <span class="vstat-label">Job Applications</span>
+            <div class="vstat-number" id="statTotalApplications">0</div>
+            <span class="vstat-foot">Total recruitment entries</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Overall User Activity, Registered Users, Applications, Openings) -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="tabAnalyticsBtn">
+          Overall User Activity (<span id="gaActiveBadge">0</span> Users)
+        </button>
+        <button class="tab-btn" id="tabUsersBtn">
+          Registered Users & Candidates (<span id="usersCountBadge">0</span>)
+        </button>
+        <button class="tab-btn" id="tabApplicationsBtn">
+          Applicant Tracking (<span id="appsCountBadge">0</span>)
+        </button>
+        <button class="tab-btn" id="tabOpeningsBtn">
+          Job Openings (<span id="openingsCountBadge">0</span>)
+        </button>
+        <button class="tab-btn" id="tabSettingsBtn">
+          ⚙️ Admin Configurations & Status
+        </button>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <!-- TAB 1: OVERALL USER ACTIVITY BY LOCATION                          -->
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <div id="tabAnalytics">
+        <!-- Visual KPI row for User Activity -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:20px;">
+          <div class="stat-card" style="border-left:3.5px solid #2563EB;">
+            <div class="stat-label">Top Location Hub</div>
+            <div class="stat-value" id="kpiTopLocation" style="font-size:20px; font-weight:700; color:var(--text-main); margin-top:4px;">—</div>
+            <span style="font-size:12px; color:var(--text-muted);" id="kpiTopLocationSub">Primary traffic driver</span>
+          </div>
+          <div class="stat-card" style="border-left:3.5px solid #10B981;">
+            <div class="stat-label">Active Engagement Ratio</div>
+            <div class="stat-value" id="kpiEngagementRatio" style="font-size:20px; font-weight:700; color:#059669; margin-top:4px;">—</div>
+            <span style="font-size:12px; color:var(--text-muted);">Avg interactions per visitor</span>
+          </div>
+          <div class="stat-card" style="border-left:3.5px solid #F59E0B;">
+            <div class="stat-label">Total Geographical Regions</div>
+            <div class="stat-value" id="kpiTotalRegions" style="font-size:20px; font-weight:700; color:#D97706; margin-top:4px;">0</div>
+            <span style="font-size:12px; color:var(--text-muted);">Distinct visitor locations</span>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="panel-title" style="margin:0; display:flex; align-items:center; gap:8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Overall User Activity by Location</span>
+              </h3>
+              <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0;">Total users and overall visitor activity across countries and cities with visual traffic share.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="searchGeoInput" class="form-input" placeholder="Search country or city..." style="width:190px; padding:6px 12px; font-size:13px;">
+              <a href="/api/admin/export/ga-realtime-csv" class="btn-outline" style="font-size:12px; padding:6px 14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Activity CSV</span>
+              </a>
+              <button class="btn-outline" id="btnRefreshGAStats" style="font-size:12px; padding:6px 14px;">
+                <span>Refresh Activity</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Country</th>
+                  <th>City / Region</th>
+                  <th style="text-align:right;">Total Users</th>
+                  <th style="text-align:right;">Total Activity / Visits</th>
+                  <th style="text-align:right; width:220px;">Traffic Share (%)</th>
+                </tr>
+              </thead>
+              <tbody id="gaGeoTableBody">
+                <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">Loading overall user activity...</td></tr>
+              </tbody>
+              <tfoot id="gaGeoTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <!-- CATEGORY 2: REGISTERED CANDIDATE USERS                           -->
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <div id="tabUsers" style="display:none;">
+        <div class="card-panel">
+          <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="panel-title" style="margin:0;">Registered Candidates & User Directory</h3>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">
+                All verified user accounts registered on the Careers portal. Admin can view details and download the user directory in CSV format.
+              </p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="searchUserInput" class="form-input" placeholder="Search user name or email..." style="width:210px; padding:6px 12px; font-size:13px;">
+              <a href="/api/admin/export/users-csv" class="btn-outline" style="font-size:12px; padding:6px 14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Users CSV</span>
+              </a>
+              <button class="btn-outline" id="btnRefreshUsers" style="font-size:12px; padding:6px 14px;">
+                <span>Refresh Users</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>User / Candidate Name</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>Registration Date</th>
+                  <th>Applications Submitted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:32px;">Loading registered users...</td></tr>
+              </tbody>
+              <tfoot id="usersTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <!-- CATEGORY 3: APPLICANT TRACKING & RESUME REVIEW                   -->
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <div id="tabApplications" style="display:none;">
+        <!-- Interactive Recruitment Pipeline Chips -->
+        <div style="display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;" id="appPipelineChips">
+          <button class="app-chip active" data-status="ALL" onclick="filterApplicationsByStatus('ALL')">
+            All Applications (<span id="chipAllCount">0</span>)
+          </button>
+          <button class="app-chip" data-status="Submitted" onclick="filterApplicationsByStatus('Submitted')">
+            Submitted (<span id="chipSubmittedCount">0</span>)
+          </button>
+          <button class="app-chip" data-status="Under Review" onclick="filterApplicationsByStatus('Under Review')">
+            Under Review (<span id="chipReviewCount">0</span>)
+          </button>
+          <button class="app-chip" data-status="Shortlisted" onclick="filterApplicationsByStatus('Shortlisted')">
+            Shortlisted (<span id="chipShortlistedCount">0</span>)
+          </button>
+          <button class="app-chip" data-status="Interview Scheduled" onclick="filterApplicationsByStatus('Interview Scheduled')">
+            Interview Scheduled (<span id="chipInterviewCount">0</span>)
+          </button>
+          <button class="app-chip" data-status="Offer Extended" onclick="filterApplicationsByStatus('Offer Extended')">
+            Offer Extended (<span id="chipOfferCount">0</span>)
+          </button>
+          <button class="app-chip" data-status="Rejected" onclick="filterApplicationsByStatus('Rejected')">
+            Rejected (<span id="chipRejectedCount">0</span>)
+          </button>
+        </div>
+
+        <div class="card-panel">
+          <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="panel-title" style="margin:0;">Candidate Applications & Recruitment Tracking</h3>
+              <p style="font-size:13px; color:var(--text-muted); margin:4px 0 0;">Review candidate submissions, inspect attached resumes, and update hiring statuses.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="searchAppInput" class="form-input" placeholder="Search applicant, position, email..." style="width:220px; padding:6px 12px; font-size:13px;">
+              <a href="/api/admin/export/applications-csv" class="btn-outline" style="font-size:12px; padding:6px 14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Applications CSV</span>
+              </a>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Applicant Name</th>
+                  <th>Opening Applied For</th>
+                  <th>Contact Info</th>
+                  <th>Experience & Resume</th>
+                  <th>Submission Date</th>
+                  <th>Live Status (Update)</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsTableBody">
+                <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:32px;">Loading applications...</td></tr>
+              </tbody>
+              <tfoot id="applicationsTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <!-- CATEGORY 4: PUBLISHED JOB OPENINGS                               -->
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <div id="tabOpenings" style="display:none;">
+        <!-- Visual KPI row for Openings -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:20px;">
+          <div class="stat-card" style="border-left:3.5px solid var(--primary); display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div class="stat-label">Total Openings</div>
+              <div class="stat-value" id="kpiTotalOpenings">0</div>
+            </div>
+            <div style="width:40px; height:40px; border-radius:10px; background:var(--primary-subtle); display:flex; align-items:center; justify-content:center; color:var(--primary);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+          </div>
+          <div class="stat-card" style="border-left:3.5px solid var(--success); display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div class="stat-label">Active (Live in Careers)</div>
+              <div class="stat-value" id="kpiActiveOpenings" style="color:var(--success);">0</div>
+            </div>
+            <div style="width:40px; height:40px; border-radius:10px; background:var(--success-subtle); display:flex; align-items:center; justify-content:center; color:var(--success);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="stat-card" style="border-left:3.5px solid #8B5CF6; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div class="stat-label">Total Candidates Applied</div>
+              <div class="stat-value" id="kpiTotalApplicants" style="color:#7C3AED;">0</div>
+            </div>
+            <div style="width:40px; height:40px; border-radius:10px; background:#F5F3FF; display:flex; align-items:center; justify-content:center; color:#7C3AED;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="panel-header" style="flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="panel-title" style="margin:0;">Published Openings (Reflected in Careers Section)</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0;">Manage job roles, requirements, publish status, edit details, or delete openings.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <input type="text" id="searchOpeningInput" class="form-input" placeholder="Search opening title..." style="width:190px; padding:6px 12px; font-size:13px;">
+              <select id="filterOpeningDept" class="form-input" style="width:150px; padding:6px 12px; font-size:13px;">
+                <option value="">All Departments</option>
+              </select>
+              <button class="btn-primary w-auto" id="btnNewOpeningInPanel" style="padding:7px 14px; font-size:13px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Post New Opening</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job Title</th>
+                  <th>Department</th>
+                  <th>Location & Type</th>
+                  <th>Experience</th>
+                  <th>Applicants</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="openingsTableBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:32px;">Loading openings...</td></tr>
+              </tbody>
+              <tfoot id="openingsTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <!-- CATEGORY 5: ADMIN CONFIGURATIONS & SYSTEM DIAGNOSTICS            -->
+      <!-- ═════════════════════════════════════════════════════════════════ -->
+      <div id="tabSettings" style="display:none;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:24px;">
+
+          <!-- Card 1: Admin Credentials & Security -->
+          <div class="card-panel">
+            <div class="panel-header">
+              <h3 class="panel-title" style="margin:0; display:flex; align-items:center; gap:8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Admin Credentials & Security</span>
+              </h3>
+            </div>
+            <div style="padding:24px;">
+              <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">
+                Update your admin login username and password. Changes take effect immediately and are securely saved in MongoDB.
+              </p>
+              <div id="credAlert" class="alert-error" style="margin-bottom:14px;"></div>
+              <div id="credSuccess" style="display:none; padding:10px 14px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; border-radius:8px; font-size:13px; margin-bottom:14px;"></div>
+              <form id="formAdminCreds">
+                <div class="form-group">
+                  <label class="form-label" for="adminUsernameInput">Admin Username</label>
+                  <input type="text" id="adminUsernameInput" class="form-input" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="adminEmailInput">Notification Email Address</label>
+                  <input type="email" id="adminEmailInput" class="form-input" placeholder="teams@rzmt.co.in">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="adminCurrentPassInput">Current Password *</label>
+                  <input type="password" id="adminCurrentPassInput" class="form-input" placeholder="Enter current password" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="adminNewPassInput">New Password (leave blank to keep current)</label>
+                  <input type="password" id="adminNewPassInput" class="form-input" placeholder="Min. 5 characters">
+                </div>
+                <button type="submit" class="btn-primary w-auto" id="btnSaveAdminCreds">
+                  <span>Save Updated Credentials</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Card 2: GoDaddy SMTP Email Configuration & Live Tester -->
+          <div class="card-panel">
+            <div class="panel-header">
+              <h3 class="panel-title" style="margin:0; display:flex; align-items:center; gap:8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>GoDaddy SecureServer SMTP Configuration</span>
+              </h3>
+            </div>
+            <div style="padding:24px;">
+              <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.05em;">Active Email Engine</span>
+                  <span class="status-pill status-interview">✔ Connected & Verified</span>
+                </div>
+                <table style="width:100%; font-size:13px; border-collapse:collapse;">
+                  <tr><td style="padding:4px 0; color:var(--text-muted); width:110px;">SMTP Host:</td><td style="font-weight:600; color:var(--text-main);">smtpout.secureserver.net</td></tr>
+                  <tr><td style="padding:4px 0; color:var(--text-muted);">Port & Security:</td><td style="font-weight:600; color:var(--text-main);">465 (SSL Encrypted)</td></tr>
+                  <tr><td style="padding:4px 0; color:var(--text-muted);">Admin Mail:</td><td style="font-weight:600; color:#2563EB;">teams@rzmt.co.in</td></tr>
+                </table>
+              </div>
+
+              <h4 style="font-size:14px; font-weight:700; margin-bottom:8px;">Live SMTP Test Dispatcher</h4>
+              <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Send an automated test email to any inbox to verify live delivery.</p>
+              
+              <div id="smtpAlert" class="alert-error" style="margin-bottom:12px;"></div>
+              <div id="smtpSuccess" style="display:none; padding:10px 14px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; border-radius:8px; font-size:13px; margin-bottom:12px;"></div>
+
+              <div class="form-group">
+                <label class="form-label" for="smtpTestRecipient">Recipient Email</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="email" id="smtpTestRecipient" class="form-input" placeholder="mohammedkaifoutlook@gmail.com" value="teams@rzmt.co.in" style="flex:1;">
+                  <button type="button" class="btn-primary w-auto" id="btnSendSmtpTest" style="white-space:nowrap;">
+                    <span>Send Test Email</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Live System Infrastructure & Health Diagnostics -->
+          <div class="card-panel" style="grid-column: 1 / -1;">
+            <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <h3 class="panel-title" style="margin:0; display:flex; align-items:center; gap:8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                  <span>Live System Infrastructure Diagnostics</span>
+                </h3>
+                <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0;">Real-time connectivity and status of core backend services and external APIs.</p>
+              </div>
+              <button class="btn-outline" id="btnRunDiagnostics" style="font-size:12.5px; padding:6px 14px; display:inline-flex; align-items:center; gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                <span>Re-Check Health</span>
+              </button>
+            </div>
+            <div style="padding:24px;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px;" id="diagGrid">
+                <!-- Diag Card 1: MongoDB -->
+                <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10B981;"></span>
+                    <strong style="font-size:14px; color:var(--text-main);">MongoDB Atlas</strong>
+                  </div>
+                  <div style="font-size:12px; color:var(--text-muted);">Database: <code style="color:var(--primary);">rzmt</code></div>
+                  <div style="font-size:12px; color:#059669; font-weight:600; margin-top:6px;">✔ Connected & Synchronized</div>
+                </div>
+
+                <!-- Diag Card 2: GA4 -->
+                <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10B981;"></span>
+                    <strong style="font-size:14px; color:var(--text-main);">Google Analytics 4</strong>
+                  </div>
+                  <div style="font-size:12px; color:var(--text-muted);">Property: <code style="color:var(--primary);">562885948</code></div>
+                  <div style="font-size:12px; color:#059669; font-weight:600; margin-top:6px;">✔ Live BetaAnalyticsDataClient</div>
+                </div>
+
+                <!-- Diag Card 3: Cloudinary -->
+                <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10B981;"></span>
+                    <strong style="font-size:14px; color:var(--text-main);">Cloudinary CDN</strong>
+                  </div>
+                  <div style="font-size:12px; color:var(--text-muted);">Cloud Name: <code style="color:var(--primary);">rzmt</code></div>
+                  <div style="font-size:12px; color:#059669; font-weight:600; margin-top:6px;">✔ Resume Uploads Active</div>
+                </div>
+
+                <!-- Diag Card 4: GoDaddy Mail -->
+                <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:16px;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#10B981;"></span>
+                    <strong style="font-size:14px; color:var(--text-main);">GoDaddy SMTP SSL</strong>
+                  </div>
+                  <div style="font-size:12px; color:var(--text-muted);">Port: <code style="color:var(--primary);">465</code> · SecureServer</div>
+                  <div style="font-size:12px; color:#059669; font-weight:600; margin-top:6px;">✔ SSL Authenticated</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal: Post / Edit Opening -->
+  <div class="modal-backdrop" id="openingModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:17px; font-weight:700;" id="modalTitle">Post New Opening</h3>
+        <button class="btn-action-icon" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalAlertBox" class="alert-error" style="margin-bottom:14px;"></div>
+        <form id="openingForm">
+          <input type="hidden" id="editOpeningId" value="">
+          <div class="form-group">
+            <label class="form-label" for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle" class="form-input" placeholder="e.g. Edge Hardware & Embedded Systems Engineer" required>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="jobDept">Department *</label>
+              <input type="text" id="jobDept" class="form-input" placeholder="e.g. Hardware & Firmware" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jobLoc">Location *</label>
+              <input type="text" id="jobLoc" class="form-input" placeholder="e.g. Bengaluru · Hybrid" required>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="jobType">Job Type</label>
+              <select id="jobType" class="form-input">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jobExp">Experience</label>
+              <input type="text" id="jobExp" class="form-input" placeholder="e.g. 2-5 years">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="jobDesc">Role Description *</label>
+            <textarea id="jobDesc" class="form-textarea" placeholder="Detail the role objectives, challenges, and context..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="jobReqs">Key Requirements / Skills</label>
+            <textarea id="jobReqs" class="form-textarea" placeholder="Relevant skills, technologies, experience needed..."></textarea>
+          </div>
+          <div class="form-group" id="groupStatus" style="display:none;">
+            <label class="form-label" for="jobStatus">Status</label>
+            <select id="jobStatus" class="form-input">
+              <option value="Active">Active (Visible in Careers)</option>
+              <option value="Archived">Archived (Hidden)</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <button type="button" class="btn-delete-action" id="btnDeleteInModal" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+            <span>Delete Opening</span>
+          </button>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" class="btn-outline" id="btnCancelModal">Cancel</button>
+          <button type="button" class="btn-primary w-auto" id="btnSaveOpening">Save & Publish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Elfsight WhatsApp Chat | Untitled WhatsApp Chat -->
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+  <div class="elfsight-app-2ced3649-99b6-4ae2-a284-0be048bb87cc" data-elfsight-app-lazy></div>
+  <script src="/static/script.js?v=10"></script>
+</body>
+</html>
+
